@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CalibAnyView unifies single- and sparse multi-view camera calibration in the wild: a cross-view transformer predicts perspective fields that a multi-view optimization fuses into shared intrinsics and per-view gravity.">
+  <meta name="keywords" content="camera calibration, multi-view, perspective fields, gravity estimation, lens distortion, EUCM">
+  <meta name="author" content="Boying Li, Cheng Zhang, Weirong Chen, Guyuan Chen, Daniel Cremers, Jianfei Cai, Ian Reid, Hamid Rezatofighi">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CalibAnyView: Beyond Single-View Camera Calibration in the Wild">
+  <meta property="og:description" content="Single- and sparse multi-view camera calibration in the wild, from pinhole to strongly distorted lenses. AAAI 2027.">
+  <meta property="og:image" content="static/images/teaser.jpg">
+  <meta name="citation_title" content="CalibAnyView: Beyond Single-View Camera Calibration in the Wild">
+  <meta name="citation_author" content="Li, Boying">
+  <meta name="citation_author" content="Zhang, Cheng">
+  <meta name="citation_author" content="Chen, Weirong">
+  <meta name="citation_author" content="Chen, Guyuan">
+  <meta name="citation_author" content="Cremers, Daniel">
+  <meta name="citation_author" content="Cai, Jianfei">
+  <meta name="citation_author" content="Reid, Ian">
+  <meta name="citation_author" content="Rezatofighi, Hamid">
+  <meta name="citation_conference_title" content="AAAI Conference on Artificial Intelligence">
+  <meta name="citation_publication_date" content="2027">
+  <title>CalibAnyView: Beyond Single-View Camera Calibration in the Wild</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4F7;</text></svg>">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/project.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container page-width">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title"><span class="title-brand">CalibAnyView</span>: Beyond Single-View<br>Camera Calibration in the Wild</h1>
+            <span class="venue-tag">AAAI 2027</span>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Boying Li<sup>1</sup>,</span>
+              <span class="author-block">Cheng Zhang<sup>1,&#8224;</sup>,</span>
+              <span class="author-block">Weirong Chen<sup>2</sup>,</span>
+              <span class="author-block">Guyuan Chen<sup>3</sup>,</span>
+              <span class="author-block">Daniel Cremers<sup>2</sup>,</span>
+              <span class="author-block">Jianfei Cai<sup>1</sup>,</span>
+              <span class="author-block">Ian Reid<sup>4</sup>,</span>
+              <span class="author-block">Hamid Rezatofighi<sup>1</sup></span>
+            </div>
+            <div class="is-size-6 publication-authors affiliations">
+              <span class="author-block"><sup>1</sup>Monash University</span>
+              <span class="author-block"><sup>2</sup>Technical University of Munich</span>
+              <span class="author-block"><sup>3</sup>Zhejiang University</span>
+              <span class="author-block"><sup>4</sup>MBZUAI</span>
+              <br><span class="author-block"><sup>&#8224;</sup>Corresponding author</span>
+            </div>
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2605.14615" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://arxiv.org/pdf/2605.14615" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <span class="external-link button is-normal is-rounded is-dark is-soon">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code (Coming Soon)</span>
+                </span>
+              </span>
+              <span class="link-block">
+                <span class="external-link button is-normal is-rounded is-dark is-soon">
+                  <span class="icon"><i class="fas fa-database"></i></span>
+                  <span>Dataset (Coming Soon)</span>
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0" id="teaser">
+    <div class="container page-width">
+      <figure class="teaser-figure">
+        <img src="static/images/teaser.jpg" alt="CalibAnyView predicts up and latitude fields, intrinsics, distortion and gravity from images in the wild">
+      </figure>
+      <p class="teaser-caption"><strong>CalibAnyView calibrates cameras from image(s) in the wild.</strong> Given a single image or a sparse multi-view sequence, it predicts the <strong>Up Field</strong> (<b>U</b>) and <strong>Latitude Field</strong> (&phi;), from which <strong>camera intrinsics</strong>, <strong>distortion parameters</strong>, and <strong>gravity direction</strong> are recovered by geometric optimization. The bottom row shows predicted gravity (green arrows and horizon lines) along a sequential clip.</p>
+    </div>
+  </section>
+
+  <section class="section has-background-white-ter" id="abstract">
+    <div class="container page-width">
+      <h2 class="title is-3 has-text-centered">Abstract</h2>
+      <div class="content has-text-justified">
+        <p>Camera calibration is fundamental to reliable geometric perception, yet classical approaches rely on dedicated targets, successful reconstruction, or dense view coverage, which casually captured imagery rarely satisfies. Recent learning-based single-image methods lift these requirements by exploiting visual cues, and extend calibration beyond intrinsics to gravity estimation. Yet in the common multi-view case, they predict each view independently and combine the estimates only afterwards, lacking full use of cross-view consistency. We bridge this gap with CalibAnyView, a framework that unifies single- and sparse multi-view calibration by enforcing that consistency inside the network: a transformer with cross-view attention predicts camera-model-agnostic perspective fields, followed by a multi-view optimization that fuses them into shared intrinsics and per-view gravity directions, covering camera models from pinhole to severely distorted lenses. To support this, we construct a large-scale in-the-wild multi-view video dataset spanning diverse camera models, dynamic scenes, realistic motion trajectories, and heterogeneous lens distortions. Extensive experiments show that CalibAnyView outperforms state-of-the-art methods in both sparse multi-view and single-view settings spanning pinhole to distorted optics.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <div class="container page-width">
+      <h2 class="title is-3 has-text-centered">Method</h2>
+      <p class="method-lead">Instead of calibrating each view on its own and merging the estimates afterwards, CalibAnyView reasons across views <strong>inside the network</strong> and fuses them in a <strong>multi-view optimization</strong>, for any number of views <i>N</i>&nbsp;&ge;&nbsp;1.</p>
+      <div class="columns is-vcentered">
+        <div class="column is-5">
+          <img class="figure-img pipeline-img" src="static/images/pipeline.jpg" alt="Overview of the CalibAnyView framework" loading="lazy">
+        </div>
+        <div class="column is-7">
+          <div class="component">
+            <p class="component-tag">Step 1 &middot; Cross-view reasoning</p>
+            <h3 class="title is-5">Geometric Latent Extraction</h3>
+            <ul>
+              <li>DINOv2 patch features capture canonically oriented objects and scene layouts, implicit cues for gravity and focal length.</li>
+              <li><strong>Intra-frame attention</strong> encodes gravity-aligned verticals and distorted perspective grids within each view.</li>
+              <li><strong>Cross-frame attention</strong> shares information across views, resolving orientation ambiguities and keeping the intrinsics consistent across the sequence.</li>
+            </ul>
+          </div>
+          <div class="component">
+            <p class="component-tag">Step 2 &middot; Dense prediction</p>
+            <h3 class="title is-5">Compact Camera Head</h3>
+            <ul>
+              <li>A compact DPT head decodes the latents into camera-model-agnostic <strong>perspective fields</strong>: an up-vector field <b>U</b><sub><i>i</i></sub> and a latitude field &Phi;<sub><i>i</i></sub>, plus a per-pixel confidence &sigma;<sub><i>i</i></sub>.</li>
+              <li>The confidence is learned with a likelihood-weighted loss, so ambiguous regions such as sky or textureless surfaces are down-weighted.</li>
+            </ul>
+          </div>
+          <div class="component">
+            <p class="component-tag">Step 3 &middot; Geometric optimization</p>
+            <h3 class="title is-5">Multi-view Optimization covering Distorted Optics</h3>
+            <ul>
+              <li>A differentiable Levenberg&ndash;Marquardt solver recovers <strong>shared intrinsics</strong> &lambda; for the whole sequence and a <strong>per-view gravity</strong> <b>g</b><sub><i>i</i></sub>.</li>
+              <li>Supports Pinhole, Radial, and the <strong>Enhanced Unified Camera Model (EUCM)</strong>, from narrow lenses to fisheye.</li>
+              <li>For EUCM, a <strong>closed-form initialization</strong> by linear least squares, which needs no gravity prior, keeps LM from falling into local minima at wide fields of view.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section has-background-white-ter" id="dataset">
+    <div class="container page-width">
+      <h2 class="title is-3 has-text-centered">Multi-view Calibration Dataset</h2>
+      <p class="method-lead">Existing calibration datasets are mostly single-view, and most multi-view ones lack diverse lens distortion. We re-project panoramic content into virtual cameras that follow <strong>real camera trajectories</strong>, producing video sequences with dense calibration ground truth.</p>
+      <figure>
+        <img class="figure-img" src="static/images/data.jpg" alt="Dataset construction pipeline" loading="lazy">
+      </figure>
+      <p class="method-caption">Panoramic content from static OpenPano and in-the-wild 360-1M videos is projected with transferred camera rotations, each paired with an independently sampled virtual camera. The in-the-wild clips are further filtered by a VLM (Qwen3-VL) to remove watermarks, black voids, overlays, and stitching artifacts.</p>
+      <div class="stats">
+        <div class="stat"><div class="stat-value">49,234</div><div class="stat-label">multi-view clips</div></div>
+        <div class="stat"><div class="stat-value">~4.0M</div><div class="stat-label">annotated frames</div></div>
+        <div class="stat"><div class="stat-value">3</div><div class="stat-label">camera models<br>Pinhole &middot; Radial &middot; EUCM</div></div>
+        <div class="stat"><div class="stat-value">20&deg;&ndash;180&deg;</div><div class="stat-label">vertical field of view</div></div>
+      </div>
+      <h3 class="title is-4 result-group">Sample Sequences</h3>
+      <p class="result-desc">Frames from synthesized sequences, showing the variety of camera trajectories, lenses, and fields of view.</p>
+      <div class="strip-grid">
+        <div class="strip"><figure><img src="static/images/dataset/8NPlkkjToLo-16-1-linear_aug_0-ucm-x_fov_112-xi_0.86.jpg" alt="" loading="lazy"><figcaption><strong>Fisheye</strong> &middot; 112&deg; FoV</figcaption></figure></div>
+        <div class="strip"><figure><img src="static/images/dataset/MT0dpEdg554-23-0-linear_aug_0-pinhole-vfov_75.3.jpg" alt="" loading="lazy"><figcaption><strong>Pinhole</strong> &middot; 75.3&deg; vFoV</figcaption></figure></div>
+        <div class="strip"><figure><img src="static/images/dataset/NSx47zwF2ho-43-0-linear_aug_0-ucm-x_fov_128-xi_0.74.jpg" alt="" loading="lazy"><figcaption><strong>Fisheye</strong> &middot; 128&deg; FoV</figcaption></figure></div>
+        <div class="strip"><figure><img src="static/images/dataset/RglWVhEKFGk-6-0-linear_aug_0-simple_radial-vfov_94.3-k1hat_-0.029.jpg" alt="" loading="lazy"><figcaption><strong>Simple Radial</strong> &middot; 94.3&deg; vFoV</figcaption></figure></div>
+        <div class="strip"><figure><img src="static/images/dataset/UfHvFzbCwuM-4-0-yaw_pitch_roll_aug_0-ucm-x_fov_161-xi_1.20.jpg" alt="" loading="lazy"><figcaption><strong>Fisheye</strong> &middot; 161&deg; FoV</figcaption></figure></div>
+        <div class="strip"><figure><img src="static/images/dataset/1jVPI3bNCBc-5-1-linear_aug_0-pinhole-vfov_37.0.jpg" alt="" loading="lazy"><figcaption><strong>Pinhole</strong> &middot; 37.0&deg; vFoV</figcaption></figure></div>
+        <div class="strip"><figure><img src="static/images/dataset/VJX0Nzqekg0-4-0-yaw_pitch_roll_aug_0-pinhole-vfov_47.6.jpg" alt="" loading="lazy"><figcaption><strong>Pinhole</strong> &middot; 47.6&deg; vFoV</figcaption></figure></div>
+        <div class="strip"><figure><img src="static/images/dataset/ynMX_01nUDM-6-0-linear_aug_0-ucm-x_fov_199-xi_1.52.jpg" alt="" loading="lazy"><figcaption><strong>Fisheye</strong> &middot; 199&deg; FoV</figcaption></figure></div>
+        <div class="strip"><figure><img src="static/images/dataset/YUPoNo1j420-6-0-linear_aug_0-pinhole-vfov_91.6.jpg" alt="" loading="lazy"><figcaption><strong>Pinhole</strong> &middot; 91.6&deg; vFoV</figcaption></figure></div>
+        <div class="strip"><figure><img src="static/images/dataset/gExWkdUdBk0-26-1-linear_aug_0-ucm-x_fov_154-xi_1.32.jpg" alt="" loading="lazy"><figcaption><strong>Fisheye</strong> &middot; 154&deg; FoV</figcaption></figure></div>
+        <div class="strip"><figure><img src="static/images/dataset/ayi4RmgOvog-10-0-linear_aug_0-pinhole-vfov_62.1.jpg" alt="" loading="lazy"><figcaption><strong>Pinhole</strong> &middot; 62.1&deg; vFoV</figcaption></figure></div>
+        <div class="strip"><figure><img src="static/images/dataset/wOZLNVN2sCU-2-2-linear_aug_0-pinhole-vfov_26.4.jpg" alt="" loading="lazy"><figcaption><strong>Pinhole</strong> &middot; 26.4&deg; vFoV</figcaption></figure></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="results">
+    <div class="container page-width">
+      <h2 class="title is-3 has-text-centered">Results</h2>
+      <p class="has-text-centered result-hint">Use the arrows or the buttons to switch samples.</p>
+
+      <div class="columns is-vcentered" style="margin-top:1.5rem;">
+        <div class="column is-6">
+          <h3 class="title is-4 result-group">More Views, Better Calibration</h3>
+          <p class="result-desc">vFoV error on the test split of our dataset, with views fed to the network jointly (<strong>multi-view</strong>) or one by one (<strong>single-view</strong>), and the solver sharing intrinsics across views or not.</p>
+          <ul class="bullet-list">
+            <li>Error decreases steadily as the number of views <i>N</i> grows.</li>
+            <li>Cross-view attention inside the network gives a <strong>larger gain</strong> than sharing intrinsics in the solver alone (as in GeoCalib), and its margin grows with <i>N</i>.</li>
+            <li>The same model remains state of the art for single images (<i>N</i>&nbsp;=&nbsp;1).</li>
+          </ul>
+        </div>
+        <div class="column is-6">
+          <img class="figure-img" src="static/images/vfov.jpg" alt="vFoV error versus number of views" loading="lazy" style="max-width:520px;margin:0 auto;">
+        </div>
+      </div>
+
+      <div class="result-carousel">
+        <h3 class="title is-4 result-group">Perspective Fields on Public Benchmarks</h3>
+        <p class="result-desc">Comparison with GeoCalib across lens types. As distortion grows, GeoCalib drifts from the ground truth, whereas CalibAnyView stays close to it.</p>
+        <div class="rc-bar">
+          <button class="rc-arrow rc-prev" aria-label="Previous sample">&#8249;</button>
+          <div class="rc-title"><span class="rc-name"></span><span class="rc-count"></span></div>
+          <button class="rc-arrow rc-next" aria-label="Next sample">&#8250;</button>
+        </div>
+        <div class="rc-stage"></div>
+        <div class="rc-dots"></div>
+        <script class="rc-data" type="application/json">[
+          {"title": "Stanford2D3D", "src": "static/images/results/stanford2d3d.jpg", "caption": "Rows span the benchmark&rsquo;s pinhole, radial, and EUCM cameras."},
+          {"title": "Aria-ADT (RGB)", "src": "static/images/results/aria-rgb.jpg", "caption": "RGB stream of Project Aria. Columns: input, ground truth, GeoCalib<sub>pin</sub>, GeoCalib<sub>dist</sub>, ours."},
+          {"title": "Aria-ADT (Gray)", "src": "static/images/results/aria-gray.jpg", "caption": "Grayscale side cameras of Project Aria, whose wider field of view bends the latitude contours more sharply."},
+          {"title": "ScanNet++", "src": "static/images/results/scannetpp.jpg", "caption": "Indoor scenes captured with the DSLR fisheye of ScanNet++."}
+        ]</script>
+      </div>
+
+      <div class="result-carousel">
+        <h3 class="title is-4 result-group">Multi-view Sequences from Our Test Split</h3>
+        <p class="result-desc">Two sequences per sample, eight frames each. Within each half, the columns show the input RGB, the ground-truth perspective fields, and the fields estimated by CalibAnyView.</p>
+        <div class="rc-bar">
+          <button class="rc-arrow rc-prev" aria-label="Previous sample">&#8249;</button>
+          <div class="rc-title"><span class="rc-name"></span><span class="rc-count"></span></div>
+          <button class="rc-arrow rc-next" aria-label="Next sample">&#8250;</button>
+        </div>
+        <div class="rc-stage is-narrow"></div>
+        <div class="rc-dots"></div>
+        <script class="rc-data" type="application/json">[
+          {"title": "Sample 1", "src": "static/images/results/ours-test-1.jpg", "caption": "Left: Simple Radial, 72.0&deg; vFoV. Right: Simple Radial, 51.4&deg; vFoV."},
+          {"title": "Sample 2", "src": "static/images/results/ours-test-2.jpg", "caption": "Left: Pinhole, 98.8&deg; vFoV. Right: Simple Radial, 56.2&deg; vFoV."},
+          {"title": "Sample 3", "src": "static/images/results/ours-test-3.jpg", "caption": "Left: Pinhole, 75.3&deg; vFoV. Right: Simple Radial, 98.0&deg; vFoV."},
+          {"title": "Sample 4", "src": "static/images/results/ours-test-4.jpg", "caption": "Left: Simple Radial, 73.7&deg; vFoV. Right: Simple Radial, 62.4&deg; vFoV."},
+          {"title": "Sample 5", "src": "static/images/results/ours-test-5.jpg", "caption": "Left: Pinhole, 67.3&deg; vFoV. Right: Pinhole, 62.1&deg; vFoV."},
+          {"title": "Sample 6", "src": "static/images/results/ours-test-6.jpg", "caption": "Left: Simple Radial, 61.8&deg; vFoV. Right: Simple Radial, 76.7&deg; vFoV."}
+        ]</script>
+      </div>
+    </div>
+  </section>
+
+  <section class="section has-background-white-ter" id="wild">
+    <div class="container page-width">
+      <h2 class="title is-3 has-text-centered">Zero-shot in the Wild</h2>
+      <div class="result-carousel" style="margin-top:1rem;">
+        <p class="result-desc has-text-centered">Zero-shot calibration on action-camera and drone footage from online videos, comparing GeoCalib with CalibAnyView. Each row is a frame of the same clip; the optimized columns report the recovered roll, pitch, and FoV.</p>
+        <div class="rc-bar">
+          <button class="rc-arrow rc-prev" aria-label="Previous sample">&#8249;</button>
+          <div class="rc-title"><span class="rc-name"></span><span class="rc-count"></span></div>
+          <button class="rc-arrow rc-next" aria-label="Next sample">&#8250;</button>
+        </div>
+        <div class="rc-stage"></div>
+        <div class="rc-dots"></div>
+        <script class="rc-data" type="application/json">[
+          {"title": "Clip 1", "src": "static/images/zeroshot/wild-1.jpg"},
+          {"title": "Clip 2", "src": "static/images/zeroshot/wild-2.jpg"},
+          {"title": "Clip 3", "src": "static/images/zeroshot/wild-3.jpg"},
+          {"title": "Clip 4", "src": "static/images/zeroshot/wild-4.jpg"},
+          {"title": "Clip 5", "src": "static/images/zeroshot/wild-5.jpg"},
+          {"title": "Clip 6", "src": "static/images/zeroshot/wild-6.jpg"},
+          {"title": "Clip 7", "src": "static/images/zeroshot/wild-7.jpg"},
+          {"title": "Clip 8", "src": "static/images/zeroshot/wild-8.jpg"},
+          {"title": "Clip 9", "src": "static/images/zeroshot/wild-9.jpg"},
+          {"title": "Clip 10", "src": "static/images/zeroshot/wild-10.jpg"}
+        ]</script>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="BibTeX">
+    <div class="container page-width content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@inproceedings{li2027calibanyview,
+  title     = {CalibAnyView: Beyond Single-View Camera Calibration in the Wild},
+  author    = {Li, Boying and Zhang, Cheng and Chen, Weirong and Chen, Guyuan and
+               Cremers, Daniel and Cai, Jianfei and Reid, Ian and Rezatofighi, Hamid},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container page-width">
+      <div class="content has-text-centered">
+        <p>Zero-shot examples use frames from publicly available online videos and are shown for research illustration only.</p>
+        <p>This website is adapted from the <a href="https://github.com/nerfies/nerfies.github.io" target="_blank">Nerfies</a> project page and is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+<script src="static/js/gallery.js"></script>
+</body>
+</html>
