@@ -1,4 +1,4 @@
-<h1 align="center">📷 CalibAnyView: Beyond Single-View Camera Calibration in the Wild</h1>
+<h1 align="center">📸 CalibAnyView: Beyond Single-View Camera Calibration in the Wild</h1>
 
 <p align="center">
   <a href="https://leeby68.github.io/">Boying Li</a><sup>1</sup> ·
