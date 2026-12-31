@@ -1,22 +1,35 @@
-# 📷 CalibAnyView: Beyond Single-View Camera Calibration in the Wild
+<h1 align="center">📷 CalibAnyView: Beyond Single-View Camera Calibration in the Wild</h1>
 
 <p align="center">
-  Boying Li<sup>1</sup> · Cheng Zhang<sup>1,†</sup> · Weirong Chen<sup>2</sup> · Guyuan Chen<sup>3</sup> ·
-  Daniel Cremers<sup>2</sup> · Jianfei Cai<sup>1</sup> · Ian Reid<sup>4</sup> · Hamid Rezatofighi<sup>1</sup>
+  <a href="https://leeby68.github.io/">Boying Li</a><sup>1</sup> ·
+  <a href="https://chengzhag.github.io/">Cheng Zhang</a><sup>1</sup> ·
+  <a href="https://wrchen530.github.io/">Weirong Chen</a><sup>2</sup> ·
+  <a href="https://dblp.org/pid/199/7509.html">Guyuan Chen</a><sup>3</sup> ·
+  <a href="https://www.professoren.tum.de/cremers-daniel">Daniel Cremers</a><sup>2</sup> ·
+  <a href="https://jianfei-cai.github.io/">Jianfei Cai</a><sup>1</sup> ·
+  <a href="https://mbzuai.ac.ae/academics/faculty-directory/ian-reid/">Ian Reid</a><sup>4</sup> ·
+  <a href="https://research.monash.edu/en/persons/hamid-rezatofighi/">Hamid Rezatofighi</a><sup>1</sup>
 </p>
+
 <p align="center">
   <sup>1</sup> Monash University ·
   <sup>2</sup> Technical University of Munich ·
   <sup>3</sup> Zhejiang University ·
-  <sup>4</sup> Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)<br>
-  <sup>†</sup> Corresponding author
+  <sup>4</sup> Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)
 </p>
 
-[Paper](https://arxiv.org/abs/2605.14615v3) · [Project Page](https://leeby68.github.io/CalibAnyView/)
+<p align="center">
+  <a href="https://arxiv.org/abs/2605.14615v3">Paper</a> ·
+  <a href="https://leeby68.github.io/CalibAnyView/">Project Page</a>
+</p>
 
 **TL;DR.** We propose CalibAnyView, a unified foundation model that estimates camera intrinsics, lens distortion, and gravity from one or more views in the wild, supporting camera models from pinhole to EUCM.
 
-[Installation](#installation) · [Inference](#inference) · [Benchmarks](#benchmarks)
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#inference">Inference</a> ·
+  <a href="#benchmarks">Benchmarks</a>
+</p>
 
 ## 📢 Updates
 
@@ -57,9 +70,6 @@ for each image. Inference uses RGB images and requires no ground truth.
 
 ## 🎯 Benchmarks
 
-Use `calibanyview eval-single` for independent images and `calibanyview eval`
-for multi-view sequences.
-
 ### Multi-view evaluation
 
 Download the [benchmark data](https://huggingface.co/datasets/BoyingLi68/CalibAnyView-Benchmark) into `data/benchmarks/` from the repository root.
@@ -98,6 +108,16 @@ We also propose a faster version that solves at quarter resolution while achievi
 calibanyview eval --dataset stanford2d3d --method calibanyview \
   --data-dir data/benchmarks/stanford2d3d --output-dir results/stanford2d3d-fast \
   --checkpoint checkpoints/model.safetensors --config checkpoints/config.yaml -- --solver_scale 0.25
+```
+
+### Single-view evaluation
+
+Follow [GeoCalib's instructions](https://github.com/cvg/GeoCalib#stanford2d3d) to download the Stanford2D3D single-view benchmark into `data/stanford2d3d`, then run the evaluation.
+
+```bash
+calibanyview eval-single --datasets stanford2d3d \
+    --data-dir data/stanford2d3d --output-dir results \
+    --checkpoint checkpoints/model.safetensors --config checkpoints/config.yaml --crop_square
 ```
 
 ## 💡 Acknowledgements
