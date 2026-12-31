@@ -1,16 +1,26 @@
 # 📷 CalibAnyView: Beyond Single-View Camera Calibration in the Wild
 
-Boying Li · Cheng Zhang · Weirong Chen · Guyuan Chen · Daniel Cremers · Jianfei Cai · Ian Reid · Hamid Rezatofighi
+<p align="center">
+  Boying Li<sup>1</sup> · Cheng Zhang<sup>1,†</sup> · Weirong Chen<sup>2</sup> · Guyuan Chen<sup>3</sup> ·
+  Daniel Cremers<sup>2</sup> · Jianfei Cai<sup>1</sup> · Ian Reid<sup>4</sup> · Hamid Rezatofighi<sup>1</sup>
+</p>
+<p align="center">
+  <sup>1</sup> Monash University ·
+  <sup>2</sup> Technical University of Munich ·
+  <sup>3</sup> Zhejiang University ·
+  <sup>4</sup> Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)<br>
+  <sup>†</sup> Corresponding author
+</p>
 
 [Paper](https://arxiv.org/abs/2605.14615v3) · [Project Page](https://leeby68.github.io/CalibAnyView/)
 
 **TL;DR.** We propose CalibAnyView, a unified foundation model that estimates camera intrinsics, lens distortion, and gravity from one or more views in the wild, supporting camera models from pinhole to EUCM.
 
-[Installation](#installation) · [Inference](#inference) · [Benchmarks](#benchmarks) · [Licenses](#licenses)
+[Installation](#installation) · [Inference](#inference) · [Benchmarks](#benchmarks)
 
 ## 📢 Updates
 
-- \[2026.12.31\] 🎯 **Training, inference, and benchmark evaluation code**
+- \[2026.12.31\] 🎯 **Released model, benchmark data, and code for training, inference, and evaluation.**
 
 <a name="installation"></a>
 
@@ -90,16 +100,9 @@ calibanyview eval --dataset stanford2d3d --method calibanyview \
   --checkpoint checkpoints/model.safetensors --config checkpoints/config.yaml -- --solver_scale 0.25
 ```
 
-<a name="licenses"></a>
-
-## 📜 Licenses
-
-The bundled components retain their respective upstream licenses in
-`LICENSE.txt`, `licenses/`, and `thirdparty/`.
-
 ## 💡 Acknowledgements
 
-We thank the authors and contributors of DINOv2, GeoCalib, AnyCalib, VGGT, G3T, COLMAP, and DroidCalib for sharing their excellent work.
+We thank the authors and contributors of [DINOv2](https://github.com/facebookresearch/dinov2), [GeoCalib](https://github.com/cvg/GeoCalib), [AnyCalib](https://github.com/javrtg/AnyCalib), [VGGT](https://github.com/facebookresearch/vggt), [G3T](https://github.com/g3t-paper/g3t), [COLMAP](https://github.com/colmap/colmap), and [DroidCalib](https://github.com/boschresearch/DroidCalib) for sharing their excellent work.
 
 ## 📚 Citation
 
