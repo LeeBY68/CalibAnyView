@@ -1,0 +1,30 @@
+[project]
+name = "calibanyview"
+version = "0.1.0rc3"
+description = "Single-view and multi-view camera calibration with perspective fields"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.1", "torchvision", "numpy", "Pillow", "omegaconf", "einops", "huggingface_hub", "safetensors", "opencv-python", "kornia", "matplotlib"]
+
+[project.optional-dependencies]
+train = ["hydra-core", "pandas", "iopath", "fvcore", "wcmatch", "tensorboard", "scipy", "tqdm", "albumentations", "jsonlines"]
+eval = ["scipy", "tqdm", "hydra-core", "h5py", "pandas", "albumentations", "tabulate"]
+colmap = ["pycolmap>=4.0.4"]
+prepare = ["imageio", "imageio-ffmpeg", "projectaria-tools"]
+
+[project.scripts]
+calibanyview = "calibanyview.__main__:main"
+calibanyview-train = "calibanyview.training.cli:main"
+calibanyview-infer = "calibanyview.inference:main"
+calibanyview-eval = "calibanyview.evaluation.cli:main"
+
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+license-files = ["LICENSE.txt", "licenses/DINOv2-LICENSE.txt", "thirdparty/GeoCalib/LICENSE", "thirdparty/GeoCalib/siclib/LICENSE", "thirdparty/AnyCalib/LICENSE"]
+
+[tool.setuptools.package-data]
+"calibanyview.training" = ["configs/*.yaml"]
+"calibanyview.evaluation" = ["data/*.json"]
