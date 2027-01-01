@@ -22,7 +22,7 @@ MODEL_OPTIONS = {"ours": "--pred_cam_model", "colmap": "--colmap_camera_model",
                  "geocalib_pin": "--gc_camera_model", "geocalib_dist": "--gc_camera_model"}
 FRAME_OPTIONS = ["--frame_grid", str(VIEWS), "--frame_sampling", "linspace", "--view_frame_mode", "prefix"]
 PAPER_DRIVER_OPTIONS = {
-    "ours": ["--field_interp", "bilinear", "--eucm_solver", "lm", "--eucm_jac_mode", "blocked",
+    "ours": ["--field_interp", "bilinear", "--eucm_solver", "lm", "--eucm_jac_mode", "analytic_batch",
              "--eucm_max_iter", "60", "--eucm_no_conf"],
     "colmap": ["--colmap_timeout", "600"],
     "g3t": ["--g3t_preproc", "native", "--g3t_load_res", "1024",

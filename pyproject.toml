@@ -4,11 +4,30 @@ version = "0.1.0rc3"
 description = "Single-view and multi-view camera calibration with perspective fields"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["torch>=2.1", "torchvision", "numpy", "Pillow", "omegaconf", "einops", "huggingface_hub", "safetensors", "opencv-python", "kornia", "matplotlib"]
+dependencies = [
+    "torch>=2.1",
+    "torchvision",
+    "numpy<2.4",
+    "Pillow",
+    "omegaconf",
+    "einops",
+    "huggingface_hub",
+    "safetensors",
+    "opencv-python-headless",
+    "kornia",
+    "matplotlib",
+    "scipy",
+    "tqdm",
+    "hydra-core",
+    "h5py",
+    "pandas",
+    "albumentations",
+    "tabulate",
+]
 
 [project.optional-dependencies]
-train = ["hydra-core", "pandas", "iopath", "fvcore", "wcmatch", "tensorboard", "scipy", "tqdm", "albumentations", "jsonlines"]
-eval = ["scipy", "tqdm", "hydra-core", "h5py", "pandas", "albumentations", "tabulate"]
+train = ["iopath", "fvcore", "wcmatch", "tensorboard", "jsonlines"]
+eval = []
 colmap = ["pycolmap>=4.0.4"]
 prepare = ["imageio", "imageio-ffmpeg", "projectaria-tools"]
 
